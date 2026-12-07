@@ -18,6 +18,8 @@ class Slf4jSimpleLoggerFactoryTests {
 
 	private static final String NAME = Slf4jSimpleLoggerFactoryTests.class.getName();
 
+	private static final String LS = System.lineSeparator();
+
 	private final ByteArrayOutputStream output = new ByteArrayOutputStream();
 
 	private final PrintStream originalErr = System.err;
@@ -51,26 +53,26 @@ class Slf4jSimpleLoggerFactoryTests {
 	@Test
 	void message() {
 		this.logger.debug("message");
-		assertThat(output()).isEqualTo("DEBUG " + NAME + " - message\n");
+		assertThat(output()).isEqualTo("DEBUG " + NAME + " - message" + LS);
 	}
 
 	@Test
 	void placeholders() {
 		this.logger.debug("{} and {}", "first", 2);
-		assertThat(output()).isEqualTo("DEBUG " + NAME + " - first and 2\n");
+		assertThat(output()).isEqualTo("DEBUG " + NAME + " - first and 2" + LS);
 	}
 
 	@Test
 	void trailingThrowable() {
 		this.logger.debug("failed {}", "item", new IllegalStateException("failure"));
-		assertThat(output()).startsWith("DEBUG " + NAME + " - failed item\n" +
+		assertThat(output()).startsWith("DEBUG " + NAME + " - failed item" + LS +
 				IllegalStateException.class.getName() + ": failure");
 	}
 
 	@Test
 	void throwableOnly() {
 		this.logger.debug("failed", new IllegalStateException("failure"));
-		assertThat(output()).startsWith("DEBUG " + NAME + " - failed\n" +
+		assertThat(output()).startsWith("DEBUG " + NAME + " - failed" + LS +
 				IllegalStateException.class.getName() + ": failure");
 	}
 

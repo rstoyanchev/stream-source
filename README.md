@@ -50,6 +50,6 @@ Maven artifact coordinates:
 [JSpecify](https://jspecify.dev/) is the only required dependency.
 
 Logging goes to Log4j 2.x or
-[SLF4J](https://www.slf4j.org/) if present on the classpath, or to `java.util.logging` otherwise.
+[SLF4J](https://www.slf4j.org/) 2+ if present on the classpath, or to `java.util.logging` otherwise.
 
 Snapshots via https://repo.spring.io/snapshot.
