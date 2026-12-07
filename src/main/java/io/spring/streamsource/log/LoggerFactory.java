@@ -150,7 +150,13 @@ public final class LoggerFactory {
 
 		@Override
 		public void debug(String message, @Nullable Object arg) {
-			this.logger.debug(message, arg);
+			// SLF4J treats a single argument as the exception only through the Throwable overload
+			if (arg instanceof Throwable ex) {
+				this.logger.debug(message, ex);
+			}
+			else {
+				this.logger.debug(message, arg);
+			}
 		}
 
 		@Override
@@ -219,6 +225,8 @@ public final class LoggerFactory {
 
 		private static final String PLACEHOLDER = "{}";
 
+		private static final @Nullable Object[] NO_ARGS = new @Nullable Object[0];
+
 		private static final StackWalker stackWalker = StackWalker.getInstance();
 
 		private final java.util.logging.Logger logger;
@@ -235,7 +243,7 @@ public final class LoggerFactory {
 		@Override
 		public void debug(String message) {
 			if (isDebugEnabled()) {
-				log(message, new @Nullable Object[0]);
+				log(message, NO_ARGS);
 			}
 		}
 

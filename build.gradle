@@ -77,6 +77,15 @@ testing {
 				implementation "ch.qos.logback:logback-classic:$logbackVersion"
 			}
 		}
+		loggingSlf4jSimpleTest(JvmTestSuite) {
+			useJUnitJupiter(junitVersion)
+			dependencies {
+				implementation project()
+				implementation 'org.assertj:assertj-core:3.27.7'
+				implementation "org.slf4j:slf4j-api:$slf4jVersion"
+				implementation "org.slf4j:slf4j-simple:$slf4jVersion"
+			}
+		}
 		loggingLog4jToSlf4jTest(JvmTestSuite) {
 			useJUnitJupiter(junitVersion)
 			dependencies {
@@ -111,5 +120,6 @@ check {
 	dependsOn testing.suites.blockhound
 	dependsOn testing.suites.loggingJulTest
 	dependsOn testing.suites.loggingSlf4jTest
+	dependsOn testing.suites.loggingSlf4jSimpleTest
 	dependsOn testing.suites.loggingLog4jToSlf4jTest
 }
